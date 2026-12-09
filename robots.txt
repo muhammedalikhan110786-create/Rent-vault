@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rent-vaultpk.netlify.app/sitemap.xml
+Sitemap: https://rent-vault.pages.dev/sitemap.xml

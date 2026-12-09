@@ -49,7 +49,7 @@ async function handleAuth(e) {
       const role = $('role').value === 'owner' ? 'owner' : 'tenant';
 
       if (!full_name) return setMsg('Please enter your full name.', true);
-      if (password.length < 6) return setMsg('Password must be at least 6 characters.', true);
+      if (password.length < 8) return setMsg('Password must be at least 8 characters.', true);
 
       const { data, error } = await supabaseClient.auth.signUp({
         email,
@@ -525,8 +525,8 @@ async function forgotPassword() {
 }
 
 function newPassword() {
-  openForm('Set a new password', [{ name: 'pw', label: 'New password (min 6 characters)', type: 'password' }], async (v) => {
-    if (v.pw.length < 6) return 'Password must be at least 6 characters.';
+  openForm('Set a new password', [{ name: 'pw', label: 'New password (min 8 characters)', type: 'password' }], async (v) => {
+    if (v.pw.length < 8) return 'Password must be at least 8 characters.';
     const { error } = await supabaseClient.auth.updateUser({ password: v.pw });
     return error ? error.message : null;
   });
